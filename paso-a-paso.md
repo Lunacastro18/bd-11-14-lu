@@ -222,7 +222,7 @@ Después carga cursos e inscripciones, y resuelve estas consultas:
 
 Pista: para la primera necesitas un `JOIN` entre las tres tablas. Para la segunda, `GROUP BY`.
 
-### 🎯 Respuestas del Desafío (Etapa 7)
+###  Respuestas del Desafío (Etapa 7)
 
 #### 1. ¿Qué alumnos se inscribieron a "Base de Datos"?
 Los alumnos que se inscribieron son **Ana** y **Luis**.
@@ -238,7 +238,7 @@ Los alumnos que se inscribieron son **Ana** y **Luis**.
 
 ---
 
-### 💡 Conclusión final (Para qué sirve cada cosa)
+###  Conclusión final (Para qué sirve cada cosa)
 
 Para mí, **JSON** sirve para ordenar la información como si fuera un texto fácil de leer y mover de un lado a otro (por ejemplo, para mandarla por internet o usarla en JavaScript). Por otro lado, **SQLite** sirve para guardar esos datos de verdad en la computadora dentro de un archivo. Así no se borran cuando cierro la terminal y puedo buscarlos o filtrarlos súper rápido usando comandos de SQL.
 
