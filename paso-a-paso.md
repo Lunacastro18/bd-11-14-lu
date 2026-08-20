@@ -74,6 +74,17 @@ Preguntas:
 
 1. ¿Qué pasa con este código si necesito 5 filtros? ¿Y si necesito 10?
 2. Si cierro el programa, ¿dónde quedaron los datos?
+#### 1. ¿Qué pasa con este código si necesito 5 filtros? ¿Y si necesito 10?
+Cada vez que encadenamos un método `.filter()`, JavaScript se ve obligado a **recorrer el arreglo completo desde el principio** para generar una nueva lista intermedia en la memoria.
+
+* **Si usas 5 o 10 filtros:** El programa tendrá que iterar por los mismos datos 5 o 10 veces de forma consecutiva.
+* **El problema:** Aunque con un arreglo pequeño no afecta al rendimiento, con un volumen real de miles de registros el proceso se vuelve **extremadamente lento e ineficiente**. Además, visualmente el código se vuelve muy largo y difícil de mantener.
+
+#### 2. Si cierro el programa, ¿dónde quedaron los datos?
+Al estar guardados en una variable dentro de `escuela.js`, los datos se encuentran únicamente en la **memoria RAM** de la computadora mientras el código corre.
+
+* **El problema:** La memoria RAM es volátil. En el instante en que el programa termina de ejecutarse o cierras la consola, los datos **se borran por completo y se pierden**.
+* **La solución:** Para que no se pierdan, necesitamos usar bases de datos o archivos que almacenen la información en el **disco duro** (almacenamiento persistente).
 
 Respuesta corta: JSON **no consulta** (solo filtra a mano) y **no persiste** (se pierde al cerrar). Para eso existe SQLite.
 
@@ -210,6 +221,26 @@ Después carga cursos e inscripciones, y resuelve estas consultas:
 2. ¿Cuántos cursos tiene cada alumno?
 
 Pista: para la primera necesitas un `JOIN` entre las tres tablas. Para la segunda, `GROUP BY`.
+
+### 🎯 Respuestas del Desafío (Etapa 7)
+
+#### 1. ¿Qué alumnos se inscribieron a "Base de Datos"?
+Los alumnos que se inscribieron son **Ana** y **Luis**.
+
+* **Cómo lo hice:** Para juntar la información de las tres tablas usé `JOIN`. Así pude conectar los nombres de los alumnos con sus inscripciones y con el nombre del curso, y al final solo filtré para que me mostrara los de "Base de Datos".
+
+#### 2. ¿Cuántos cursos tiene cada alumno?
+* **Ana:** Tiene 2 cursos.
+* **Luis:** Tiene 1 curso.
+* **Pedro:** Tiene 0 cursos.
+
+* **Cómo lo hice:** Usé un `LEFT JOIN` para que Pedro no se quedara por fuera de la lista por tener 0 cursos. Después agrupé todo con `GROUP BY` usando el ID de cada uno y conté los cursos con `COUNT`.
+
+---
+
+### 💡 Conclusión final (Para qué sirve cada cosa)
+
+Para mí, **JSON** sirve para ordenar la información como si fuera un texto fácil de leer y mover de un lado a otro (por ejemplo, para mandarla por internet o usarla en JavaScript). Por otro lado, **SQLite** sirve para guardar esos datos de verdad en la computadora dentro de un archivo. Así no se borran cuando cierro la terminal y puedo buscarlos o filtrarlos súper rápido usando comandos de SQL.
 
 ## Entregable
 
